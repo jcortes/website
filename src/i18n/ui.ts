@@ -120,10 +120,6 @@ export const ui = {
     "home.trust": "En resumen",
     "home.trust.years": "años de experiencia",
     "home.trust.tech": "Tecnologías principales",
-    "home.services": "Servicios",
-    "home.services.lead":
-      "Tres formas concretas de ayudarte, cada una con paquetes de alcance claro.",
-    "home.services.all": "Ver todos los servicios",
     "home.process": "Cómo trabajo",
     "home.process.diagnosis": "Diagnóstico",
     "home.process.diagnosis.body":
@@ -258,10 +254,6 @@ export const ui = {
     "home.trust": "At a glance",
     "home.trust.years": "years of experience",
     "home.trust.tech": "Key technologies",
-    "home.services": "Services",
-    "home.services.lead":
-      "Three concrete ways I can help, each with clearly scoped packages.",
-    "home.services.all": "See all services",
     "home.process": "How I work",
     "home.process.diagnosis": "Diagnosis",
     "home.process.diagnosis.body":
