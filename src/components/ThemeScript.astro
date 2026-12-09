@@ -1,14 +1,14 @@
 ---
 // Runs synchronously in <head> so the remembered theme (and paused motion,
-// see MotionToggle) is applied before the first paint (no flash). Dark is
-// the default; only "light" is opt-in.
+// see MotionToggle) is applied before the first paint (no flash). Light is
+// the default; only "dark" is opt-in.
 ---
 
 <script is:inline>
   (() => {
-    let theme = "dark";
+    let theme = "light";
     try {
-      if (localStorage.getItem("theme") === "light") theme = "light";
+      if (localStorage.getItem("theme") === "dark") theme = "dark";
       if (localStorage.getItem("motion") === "off") {
         document.documentElement.dataset.motion = "off";
       }

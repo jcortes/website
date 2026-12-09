@@ -14,7 +14,7 @@ const t = useTranslations(locale);
   data-theme-toggle
   data-label-to-light={t("theme.toLight")}
   data-label-to-dark={t("theme.toDark")}
-  aria-label={t("theme.toLight")}
+  aria-label={t("theme.toDark")}
   class="grid size-9 place-items-center rounded-md border border-line bg-surface text-ink-muted transition-colors hover:border-ink-muted hover:text-ink"
 >
   <!-- Sun: shown in dark mode (action: go light) -->
@@ -51,7 +51,7 @@ const t = useTranslations(locale);
   const root = document.documentElement;
 
   function currentTheme(): Theme {
-    return root.dataset.theme === "light" ? "light" : "dark";
+    return root.dataset.theme === "dark" ? "dark" : "light";
   }
 
   function syncLabel(button: HTMLButtonElement) {
