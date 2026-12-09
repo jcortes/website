@@ -261,32 +261,6 @@ export default config({
         }),
       },
     }),
-
-    testimonials: collection({
-      label: "Testimonials",
-      slugField: "slug",
-      path: "src/content/testimonials/*",
-      format: { data: "yaml" },
-      schema: {
-        slug,
-        order: fields.integer({
-          label: "Order",
-          description: "Lowest first.",
-          defaultValue: 0,
-          validation: { isRequired: true },
-        }),
-        quote: localized("Quote", { multiline: true }),
-        author: fields.object(
-          {
-            name: fields.text({ label: "Name" }),
-            role: optionalLocalized("Role"),
-            company: fields.text({ label: "Company" }),
-          },
-          { label: "Author", description: "All optional." },
-        ),
-        link: fields.url({ label: "Link" }),
-      },
-    }),
   },
 
   singletons: {
@@ -445,6 +419,32 @@ export default config({
             linkedin: fields.url({ label: "LinkedIn" }),
           },
           { label: "Social links" },
+        ),
+      },
+    }),
+
+    built: singleton({
+      label: "How I built this site",
+      path: "src/content/built/built",
+      format: { data: "yaml" },
+      schema: {
+        title: localized("Title"),
+        kicker: localized("Kicker", {
+          description: "Small label above the title.",
+        }),
+        lead: localized("Lead", { multiline: true }),
+        repo: localized("Repository link label"),
+        sections: fields.array(
+          fields.object({
+            title: localized("Title"),
+            intro: localized("Intro", { multiline: true }),
+            items: localizedList("Items", { multiline: true }),
+          }),
+          {
+            label: "Sections",
+            itemLabel: esLabelOf("title"),
+            validation: { length: { min: 1 } },
+          },
         ),
       },
     }),

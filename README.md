@@ -51,6 +51,9 @@ languages (`{ es: …, en: … }`). The file name is the slug.
 - `src/content/testimonials/`: testimonials (a localized quote and an
   optional author name, role, company and link). The set starts empty, and
   the home page shows the section only when at least one exists.
+- `src/content/built/built.yaml`: the "How I built this site" singleton, the
+  copy of `/como-lo-construi/` and `/en/how-i-built-it/` (title, lead and
+  sections of bullet points).
 
 The home page (`/`, `/en/`) is built from these: hero, trust bar, services,
 "How I work", a short About summary, testimonials (when any) and a closing
@@ -61,10 +64,13 @@ including a project that references a missing gig.
 
 ### Admin panel
 
-Everything above can also be edited at `/keystatic`
+Everything above except testimonials can also be edited at `/keystatic`
 ([Keystatic](https://keystatic.com), configured in `keystatic.config.ts`,
 which mirrors the schemas field by field; see
-[ADR 0004](docs/adr/0004-keystatic-admin-in-github-mode.md)):
+[ADR 0004](docs/adr/0004-keystatic-admin-in-github-mode.md)). Testimonials
+are left out of the panel while there are none; add them by hand in
+`src/content/testimonials/`, or bring their collection back to
+`keystatic.config.ts`:
 
 - **Locally**: `pnpm dev`, then <http://127.0.0.1:4321/keystatic>. Saves go
   straight to the files in your checkout; commit them as usual.
@@ -221,8 +227,9 @@ Cloudflare.
 3. Merge: CI applies, then deploys production.
 
 The "How I built this site" page (`/como-lo-construi/`,
-`/en/how-i-built-it/`, `src/components/BuiltPage.astro`) describes this setup
-for visitors; keep it in step when it changes.
+`/en/how-i-built-it/`, copy in `src/content/built/built.yaml`, editable in the
+admin panel) describes this setup for visitors; keep it in step when it
+changes.
 
 ## SEO
 

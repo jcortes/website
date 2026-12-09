@@ -247,4 +247,31 @@ const settings = defineCollection({
   }),
 });
 
-export const collections = { gigs, projects, profile, testimonials, settings };
+// Singleton (see src/content/built.ts): the copy of the "How I built this
+// site" page, edited by the owner as the setup changes.
+const built = defineCollection({
+  loader: yamlFiles("built"),
+  schema: z.strictObject({
+    title: localized,
+    kicker: localized,
+    lead: localized,
+    // Label of the link to this site's repository.
+    repo: localized,
+    sections: nonEmptyList(
+      z.strictObject({
+        title: localized,
+        intro: localized,
+        items: nonEmptyList(localized),
+      }),
+    ),
+  }),
+});
+
+export const collections = {
+  gigs,
+  projects,
+  profile,
+  testimonials,
+  settings,
+  built,
+};

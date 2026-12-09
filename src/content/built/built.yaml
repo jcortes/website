@@ -1,0 +1,117 @@
+# "How I built this site" singleton (see src/content/built.ts): the copy of
+# /como-lo-construi/ and /en/how-i-built-it/. Keep it in step with infra/,
+# .github/workflows/ and functions/ when they change.
+title:
+  es: >-
+    Cómo construí este sitio
+  en: >-
+    How I built this site
+kicker:
+  es: >-
+    Detrás de escena
+  en: >-
+    Behind the scenes
+lead:
+  es: >-
+    Este sitio también es parte de mi portafolio: el mismo enfoque de entrega automatizada e infraestructura como código que ofrezco, aplicado aquí. Todo el código es público.
+  en: >-
+    This site is part of my portfolio too: the same automated delivery and infrastructure as code I offer, applied here. All the code is public.
+repo:
+  es: >-
+    Ver el repositorio
+  en: >-
+    See the repository
+sections:
+  - title:
+      es: >-
+        Arquitectura
+      en: >-
+        Architecture
+    intro:
+      es: >-
+        Un sitio estático servido desde el borde de Cloudflare, con tres funciones pequeñas para lo que necesita un servidor.
+      en: >-
+        A static site served from Cloudflare's edge, with three small functions for what needs a server.
+    items:
+      - es: >-
+          Astro genera HTML estático en español (raíz) e inglés (/en/), con Tailwind CSS. No hay base de datos.
+        en: >-
+          Astro builds static HTML in Spanish (root) and English (/en/), styled with Tailwind CSS. There is no database.
+      - es: >-
+          El contenido (servicios, proyectos, perfil, testimonios) son archivos YAML en el repositorio, validados con esquemas: contenido inválido rompe el build. Lo edito desde un panel de administración (Keystatic) con inicio de sesión de GitHub: cada cambio guardado es un commit que se despliega solo.
+        en: >-
+          Content (services, projects, profile, testimonials) is YAML files in the repository, validated against schemas: invalid content fails the build. I edit it in an admin panel (Keystatic) with GitHub login: every save is a commit that deploys itself.
+      - es: >-
+          El CV en PDF y las imágenes Open Graph se generan en cada build a partir del mismo contenido, así que nunca se desactualizan.
+        en: >-
+          The CV PDF and the Open Graph images are generated on every build from the same content, so they never go stale.
+      - es: >-
+          Cloudflare Pages sirve el sitio en *.pages.dev. Tres Pages Functions: /api/contact valida el formulario, verifica Turnstile y envía el correo con Resend; /api/event guarda los eventos de conversión en Workers Analytics Engine; /api/keystatic da el inicio de sesión con GitHub del panel.
+        en: >-
+          Cloudflare Pages serves the site on *.pages.dev. Three Pages Functions: /api/contact validates the form, verifies Turnstile and sends the email through Resend; /api/event stores conversion events in Workers Analytics Engine; /api/keystatic handles the panel's GitHub login.
+      - es: >-
+          Analítica sin cookies con Cloudflare Web Analytics, por eso no hay banner de consentimiento.
+        en: >-
+          Cookie-free analytics with Cloudflare Web Analytics, so there's no consent banner.
+  - title:
+      es: >-
+        Pipeline
+      en: >-
+        Pipeline
+    intro:
+      es: >-
+        GitHub Actions verifica cada cambio antes de publicarlo.
+      en: >-
+        GitHub Actions verifies every change before it goes live.
+    items:
+      - es: >-
+          Lint (ESLint y Prettier), chequeo de tipos y pruebas unitarias (Vitest) de los manejadores HTTP.
+        en: >-
+          Lint (ESLint and Prettier), typechecking and unit tests (Vitest) for the HTTP handlers.
+      - es: >-
+          Lighthouse CI en cada página, en paralelo sin frenar el despliegue: falla por debajo de 95 en rendimiento.
+        en: >-
+          Lighthouse CI on every page, in parallel without holding up the deploy: fails below 95 on performance.
+      - es: >-
+          Pruebas end-to-end con Playwright sobre el build de producción: rutas en ambos idiomas, formulario, eventos de conversión, accesibilidad con axe, SEO y una guarda de privacidad que busca teléfonos y nombres de clientes en el HTML y el PDF.
+        en: >-
+          End-to-end tests with Playwright against the production build: routes in both languages, the contact form, conversion events, axe accessibility checks, SEO, and a privacy guard that scans the HTML and the PDF for phone numbers and client names.
+      - es: >-
+          En cada pull request: tofu fmt, validate y plan (publicado en el PR) y un despliegue de vista previa con su propia URL.
+        en: >-
+          On every pull request: tofu fmt, validate and plan (posted to the PR), and a preview deploy with its own URL.
+      - es: >-
+          Al fusionar en main: tofu apply y despliegue a producción.
+        en: >-
+          On merge to main: tofu apply and a production deploy.
+  - title:
+      es: >-
+        Infraestructura como código
+      en: >-
+        Infrastructure as code
+    intro:
+      es: >-
+        OpenTofu define todo lo que el sitio necesita en Cloudflare, en infra/.
+      en: >-
+        OpenTofu defines everything the site needs on Cloudflare, in infra/.
+    items:
+      - es: >-
+          El proyecto de Cloudflare Pages y la configuración de sus funciones: secretos como variables de entorno (incluida la clave que cifra la sesión del panel, generada por OpenTofu) y el dataset de Analytics Engine.
+        en: >-
+          The Cloudflare Pages project and its functions' configuration: secrets as environment variables (including the key that encrypts the panel's session, generated by OpenTofu) and the Analytics Engine dataset.
+      - es: >-
+          El widget de Turnstile (protección contra spam sin CAPTCHAs molestos), cuya clave secreta va directo a la función de contacto.
+        en: >-
+          The Turnstile widget (spam protection without annoying CAPTCHAs), whose secret key goes straight to the contact function.
+      - es: >-
+          El sitio de Web Analytics.
+        en: >-
+          The Web Analytics site.
+      - es: >-
+          El estado vive en un bucket privado de Cloudflare R2; la decisión está documentada en un ADR.
+        en: >-
+          State lives in a private Cloudflare R2 bucket; the decision is recorded in an ADR.
+      - es: >-
+          Ningún secreto está en el repositorio: vienen de los secretos de GitHub Actions y de Cloudflare.
+        en: >-
+          No secret is in the repository: they come from GitHub Actions and Cloudflare secrets.
