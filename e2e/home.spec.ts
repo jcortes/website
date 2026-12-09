@@ -20,7 +20,6 @@ const locales = [
     testimonial: "Testimonio de prueba para la suite E2E.",
     sections: [
       "En resumen",
-      "Servicios",
       "Cómo trabajo",
       "Sobre mí",
       "Testimonios",
@@ -38,7 +37,6 @@ const locales = [
     testimonial: "Test testimonial for the E2E suite.",
     sections: [
       "At a glance",
-      "Services",
       "How I work",
       "About me",
       "Testimonials",
@@ -112,25 +110,15 @@ for (const l of locales) {
       await expect(trust).toHaveText(/^\D*15\+\D*$/);
     });
 
-    test("the services are cards linking to each gig", async ({ page }) => {
-      await page.goto(l.path);
-      const cards = section(page, l.sections[1]).getByRole("heading", {
-        level: 3,
-      });
-      await expect(cards.first()).toBeVisible();
-      await cards.first().getByRole("link").click();
-      await expect(page).toHaveURL(new RegExp(`^.*${l.services}[a-z0-9-]+/$`));
-    });
-
     test("shows a fixture testimonial", async ({ page }) => {
       await page.goto(l.path);
-      await expect(section(page, l.sections[4])).toContainText(l.testimonial);
+      await expect(section(page, l.sections[3])).toContainText(l.testimonial);
     });
 
     test("the closing CTA books a call", async ({ page }) => {
       await page.goto(l.path);
       await expect(
-        section(page, l.sections[5]).getByRole("link", { name: l.bookCall }),
+        section(page, l.sections[4]).getByRole("link", { name: l.bookCall }),
       ).toHaveAttribute("href", BOOKING_URL);
     });
   });

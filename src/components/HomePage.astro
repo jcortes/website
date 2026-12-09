@@ -1,8 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import GigCard from "./GigCard.astro";
 import HeroSignal from "./HeroSignal.astro";
-import { getCatalog } from "../content/catalog";
 import { getProfile } from "../content/profile";
 import { getSettings } from "../content/settings";
 import { getTestimonials } from "../content/testimonials";
@@ -15,8 +13,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const [{ gigs }, profile, settings, testimonials] = await Promise.all([
-  getCatalog(),
+const [profile, settings, testimonials] = await Promise.all([
   getProfile(),
   getSettings(),
   getTestimonials(),
@@ -89,33 +86,6 @@ const headingClass = "text-3xl font-semibold tracking-tight";
         ))}
       </ul>
     </div>
-  </section>
-
-  <section aria-labelledby="services" class={sectionClass}>
-    <header class="flex flex-col gap-3">
-      <h2 id="services" class={headingClass}>
-        {t("home.services")}
-      </h2>
-      <p class="max-w-2xl text-lg text-pretty text-ink-muted">
-        {t("home.services.lead")}
-      </p>
-    </header>
-    <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {gigs.map((gig, i) => (
-        <GigCard
-          gig={gig}
-          locale={locale}
-          headingLevel={3}
-          class={i === 0 ? "md:col-span-2 lg:row-span-2" : undefined}
-        />
-      ))}
-    </ul>
-    <a
-      href={sectionPath(locale, "services")}
-      class="link-quiet self-start font-mono text-sm"
-    >
-      {t("home.services.all")} →
-    </a>
   </section>
 
   <section aria-labelledby="process" class={sectionClass}>
