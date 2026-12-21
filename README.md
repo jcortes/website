@@ -42,8 +42,12 @@ languages (`{ es: …, en: … }`). The file name is the slug.
   About page (`/sobre-mi/`, `/en/about/`) and the CV PDF generated from it at
   build time (`jorge-cortes-cv.pdf` next to each About page), so the two
   never diverge. Clients and businesses may be named (or described by
-  industry and region); the profile has no phone numbers and no references. See
+  industry and region); the profile has no phone numbers and no references. Its
+  `email` appears only in the PDF. See
   [ADR 0001](docs/adr/0001-cv-pdf-generated-with-pdfkit.md).
+  Write every experience bullet as an Achievement (see
+  [GLOSSARY.md](GLOSSARY.md)), and only with verified figures. The build warns,
+  without failing, about jobs that have no Achievement with a figure.
 - `src/content/settings/site.yaml`: the Site settings singleton: the Cal.com
   booking URL behind every "Book a call" button, the social links (GitHub,
   LinkedIn) used across the site and the CV, the trust-bar technologies and

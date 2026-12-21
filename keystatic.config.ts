@@ -272,6 +272,10 @@ export default config({
         name: requiredText("Name"),
         headline: localized("Headline"),
         location: localized("Location"),
+        email: fields.text({
+          label: "Email",
+          description: "Shown only in the CV PDF.",
+        }),
         positioning: localized("Positioning", { multiline: true }),
         summary: localizedList("Summary paragraphs", { multiline: true }),
         experience: fields.array(

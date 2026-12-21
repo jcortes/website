@@ -163,6 +163,8 @@ const profile = defineCollection({
     name: z.string().trim().min(1),
     headline: localized,
     location: localized,
+    // Shown only in the CV PDF; the site itself uses the contact form.
+    email: z.email().optional(),
     positioning: localized,
     summary: nonEmptyList(localized),
     experience: nonEmptyList(experience),

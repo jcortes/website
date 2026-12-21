@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { jobsWithoutFigure } from "../cv/achievements";
 
 export type Profile = CollectionEntry<"profile">["data"];
 export type Experience = Profile["experience"][number];
@@ -22,6 +23,12 @@ async function loadProfile(): Promise<Profile> {
     );
   }
   const { data } = entries[0]!;
+  // Only a warning: some older jobs have no verified figures.
+  const missing = jobsWithoutFigure(data.experience);
+  if (missing.length > 0) {
+    const jobs = missing.map((job) => job.employer ?? job.role.en).join(", ");
+    console.warn(`[profile] No achievement with a figure: ${jobs}`);
+  }
   return {
     ...data,
     // Newest first, whatever order the file lists them in.

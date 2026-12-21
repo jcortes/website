@@ -212,6 +212,7 @@ for (const l of locales) {
       const text = await pdfText(bytes);
       for (const expected of [
         "Jorge Cortes",
+        "jacortesmahmud@gmail.com",
         l.experience,
         l.independent,
         "Turing",

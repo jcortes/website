@@ -94,6 +94,7 @@ export function renderCvPdf(
     .text(
       [
         profile.location[locale],
+        profile.email,
         links.github.replace(/^https?:\/\//, ""),
         links.linkedin?.replace(/^https?:\/\//, ""),
       ]

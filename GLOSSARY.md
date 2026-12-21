@@ -35,3 +35,11 @@ _Avoid_: Plan, tier, level
 **Related work**:
 A past project shown on the Gigs it demonstrates; clients may stay anonymous.
 _Avoid_: Portfolio, case study
+
+## Profile and CV
+
+**Achievement**:
+One experience bullet: an outcome Jorge owned, in whose environment, under
+which constraint and, when verified, with a figure. Aim for two with a figure
+per job, and never invent one.
+_Avoid_: Task, responsibility, duty
