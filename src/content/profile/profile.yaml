@@ -8,29 +8,32 @@ headline:
 location:
   es: Bogotá, Colombia · Trabajo remoto
   en: Bogotá, Colombia · Working remotely
+# Shown only in the CV PDF; the site itself uses the contact form.
+email: jacortesmahmud@gmail.com
 positioning:
   es: >-
-    Ingeniero de sistemas con 15+ años de experiencia en desarrollo backend, nube (AWS) y CI/CD. Me especializo en
-    automatizar entregas, llevar la infraestructura a código y construir backends y APIs confiables.
+    Ingeniero de software y DevOps con 15+ años de experiencia. Llevo software a producción con control: entrega
+    continua, infraestructura como código e integraciones con APIs y, hoy, agentes de IA con barreras de
+    seguridad.
   en: >-
-    Systems engineer with 15+ years of experience in backend development, cloud (AWS) and CI/CD. I specialize in
-    automating delivery, moving infrastructure to code and building reliable backends and APIs.
+    Software and DevOps engineer with 15+ years of experience. I take software to production under control:
+    continuous delivery, infrastructure as code and API integrations and, today, AI agents with guardrails.
 summary:
   - es: >-
-      A lo largo de mi carrera he trabajado con clientes internacionales y he contribuido a productos de los que
-      dependen usuarios reales: plataformas de integraciones, sistemas de inventario, plataformas de
-      farmacovigilancia y aplicaciones para el sector financiero.
+      Durante más de cuatro años trabajé para Pipedream, a través de Turing: hice merge de 581 PRs en su
+      repositorio público, entre integraciones con APIs y controles de CI que detectan errores antes de que
+      lleguen a los usuarios.
     en: >-
-      Throughout my career I've worked with international clients and contributed to products that real users rely
-      on: integration platforms, inventory systems, pharmacovigilance platforms and applications for the financial
-      sector.
+      For more than four years I worked for Pipedream, through Turing: I merged 581 PRs into its public
+      repository, from API integrations to CI checks that catch errors before they reach users.
   - es: >-
-      Creo que el buen software empieza con una comunicación clara y expectativas honestas: cuando trabajas conmigo,
-      siempre sabes en qué punto están las cosas. El buen software no se construye solo; se construye en equipo, y
-      para todos.
+      Antes trabajé de cerca con los equipos técnicos de entidades financieras en Colombia: desplegué
+      aplicaciones en sus instalaciones, capacité a sus equipos de infraestructura y resolví errores y nuevos
+      requisitos con sus equipos de desarrollo y pruebas.
     en: >-
-      I believe great software starts with clear communication and honest expectations: when you work with me, you
-      always know where things stand. Great software isn't built alone; it's built together, for everyone.
+      Before that I worked closely with the technical teams of financial institutions in Colombia: I deployed
+      applications on their premises, trained their infrastructure teams, and handled bugs and new
+      requirements with their development and testing teams.
 
 experience:
   - role:
@@ -42,23 +45,25 @@ experience:
     start: 2026-05
     achievements:
       - es: >-
-          Desarrollo proyectos propios en los que diseño e implemento pipelines de CI/CD con GitHub Actions,
-          infraestructura como código en AWS y backends y APIs.
+          Publiqué 3 proyectos propios de agentes de IA y servidores MCP con barreras de seguridad. En el
+          principal, los agentes planean cambios en AWS y Kubernetes, pero no pueden aplicarlos sin pasar
+          por políticas como código y la aprobación de una persona.
         en: >-
-          I work on my own projects, designing and building CI/CD pipelines with GitHub Actions, infrastructure as code
-          on AWS, and backends and APIs.
+          Published 3 projects of my own with AI agents and MCP servers behind guardrails. In the main
+          one, agents plan changes to AWS and Kubernetes but can't apply them without passing policy as
+          code and a person's approval.
       - es: >-
-          Construyo agentes de IA y servidores MCP con barreras de seguridad: políticas como código, aprobación
-          humana, permisos mínimos y registros de auditoría.
+          Conecté agentes de IA a HubSpot con permisos mínimos: el servidor MCP no puede borrar ni editar
+          registros, y el agente redacta respuestas pero nunca las envía.
         en: >-
-          I build AI agents and MCP servers with guardrails: policy as code, human approval, least-privilege
-          credentials and audit logs.
+          Connected AI agents to HubSpot with least privilege: the MCP server can't delete or edit
+          records, and the agent drafts replies but never sends them.
       - es: >-
-          Construí este sitio como pieza de portafolio: sitio estático con Astro, pruebas de extremo a extremo y
-          entrega continua con GitHub Actions.
+          Automaticé la entrega de este sitio: cada cambio pasa por lint, tipos, pruebas unitarias y de
+          extremo a extremo antes de desplegarse en Cloudflare, con la infraestructura en OpenTofu.
         en: >-
-          I built this website as a portfolio piece: a static Astro site with end-to-end tests and continuous
-          delivery through GitHub Actions.
+          Automated the delivery of this website: every change goes through lint, type checks, unit and
+          end-to-end tests before it deploys to Cloudflare, with the infrastructure in OpenTofu.
     tech: [GitHub Actions, AWS, Terraform, OpenTofu, Node.js, TypeScript, MCP, Kubernetes, Astro]
 
   - role:
@@ -68,19 +73,40 @@ experience:
     start: 2021-10
     end: 2026-05
     clients:
-      - es: Plataforma de integraciones de código abierto · Estados Unidos
-        en: Open-source integration platform · United States
+      - es: Pipedream, plataforma de integraciones · Estados Unidos
+        en: Pipedream, integration platform · United States
     achievements:
-      - es: Implementé componentes de fuentes y acciones para las integraciones de la plataforma.
-        en: Built source and action components for the platform's integrations.
       - es: >-
-          Creé una GitHub Action que revisa el árbol de dependencias para verificar que se actualizaron las versiones
-          de todos los componentes modificados.
+          Hice merge de 581 PRs en el repositorio público de una plataforma con más de 3.000 apps
+          integradas, sobre todo sources (triggers) y actions, dentro de su proceso de revisión y
+          versionado.
         en: >-
-          Created a GitHub Action that walks the dependency tree to check that every modified component had its
-          version bumped.
-      - es: Implementé un workflow de GitHub para monitorear errores en más de 3.000 aplicaciones integradas.
-        en: Implemented a GitHub workflow that monitors errors across more than 3,000 integrated apps.
+          Merged 581 PRs into the public repository of a platform with more than 3,000 integrated apps,
+          mostly sources (triggers) and actions, within its review and versioning process.
+      - es: >-
+          Corregí una pérdida de datos en el trigger de Salesforce: un cliente recibió 226 de 240
+          registros nuevos (cerca del 6 % perdido). Encontré una condición de carrera en el polling y la
+          resolví en 3 sources con deduplicación por id y una ventana de solapamiento.
+        en: >-
+          Fixed data loss in the Salesforce trigger: a customer received 226 of 240 new records (about 6%
+          lost). I traced it to a race condition in the polling and fixed it in 3 sources with
+          deduplication by id and an overlap window.
+      - es: >-
+          Automaticé la detección de paquetes rotos, que antes reportaban los usuarios: un workflow de
+          GitHub valida cada 3 días los imports de todas las apps y reúne las fallas en un solo issue con
+          los pasos para corregirlas.
+        en: >-
+          Automated the detection of broken packages, which users used to report: a GitHub workflow
+          validates the imports of every app every 3 days and gathers the failures in a single issue with
+          the steps to fix them.
+      - es: >-
+          Bloqueé en CI el merge de componentes sin versión nueva: una GitHub Action recorre el árbol de
+          dependencias en cada PR y lista los que faltan por actualizar, incluso si solo cambió un archivo
+          compartido.
+        en: >-
+          Blocked components without a version bump from being merged: a GitHub Action walks the
+          dependency tree on every PR and lists the ones still to update, even when only a shared file
+          changed.
     tech: [Node.js, JavaScript, TypeScript, GitHub Actions]
 
   - role:
@@ -94,13 +120,15 @@ experience:
         en: Codeless test automation platform
     achievements:
       - es: >-
-          Desarrollé nuevas funcionalidades en backend y frontend de una herramienta de pruebas funcionales
-          automatizadas que no requiere escribir código.
+          En un contrato de 3 meses, entregué funcionalidades de backend y frontend para una herramienta
+          de pruebas funcionales automatizadas que no requiere escribir código.
         en: >-
-          Delivered new back-end and front-end features for an automated functional testing tool that requires no
-          code.
-      - es: Corregí errores en los entornos de producción, staging e integración.
-        en: Fixed bugs in production, staging and integration environments.
+          On a 3-month contract, delivered back-end and front-end features for an automated functional
+          testing tool that requires no code.
+      - es: >-
+          Corregí errores en los entornos de producción, staging e integración.
+        en: >-
+          Fixed bugs in production, staging and integration environments.
     tech: [TypeScript, NestJS, PostgreSQL, JavaScript, Heroku, Docker]
 
   - role:
@@ -113,20 +141,34 @@ experience:
     start: 2020-02
     end: 2021-07
     clients:
+      - es: PwC, servicios profesionales · sector farmacéutico
+        en: PwC, professional services · pharmaceutical sector
       - es: Fabricante global de herramientas · Estados Unidos
         en: Global tool manufacturer · United States
     achievements:
       - es: >-
-          Trabajé en el backend de un sistema de inventario que conecta, rastrea y personaliza herramientas en varias
-          obras.
-        en: Worked on the backend of an inventory system that connects, tracks and customizes tools across job sites.
-      - es: Mejoré la importación y exportación de herramientas.
-        en: Improved tool import and export.
-      - es: Implementé la API de registro de herramientas para Salesforce y las invitaciones por SMS.
-        en: Implemented the tool registration API for Salesforce and SMS invitations.
-      - es: Escribí pruebas unitarias y de integración, y di soporte y corrección de errores.
-        en: Wrote unit and integration tests, and handled support and bug fixing.
-    tech: [Node.js, JavaScript, Salesforce]
+          Monté en AWS la infraestructura para correr en Fargate los servidores de inferencia de datos de
+          un proyecto de PwC, en coordinación con los líderes técnicos del cliente.
+        en: >-
+          Set up the AWS infrastructure to run the data inference servers of a PwC project on Fargate,
+          working with the client's technical leads.
+      - es: >-
+          Monté también los servidores para la ingesta de datos de la farmacéutica a la que atendía el
+          proyecto.
+        en: >-
+          Also set up the data ingestion servers for the pharmaceutical company the project served.
+      - es: >-
+          Implementé la API que registra herramientas desde Salesforce y las invitaciones por SMS en un
+          sistema de inventario que rastrea herramientas en varias obras.
+        en: >-
+          Implemented the tool registration API for Salesforce and the SMS invitations in an inventory
+          system that tracks tools across job sites.
+      - es: >-
+          Mejoré la importación y exportación de herramientas de ese sistema, con pruebas unitarias y de
+          integración.
+        en: >-
+          Improved that system's tool import and export, with unit and integration tests.
+    tech: [Node.js, JavaScript, AWS, Fargate, Salesforce]
 
   - role:
       es: Desarrollador Node.js
@@ -138,33 +180,33 @@ experience:
     start: 2017-07
     end: 2020-02
     clients:
-      - es: Firma global de servicios profesionales · sector farmacéutico
-        en: Global professional services firm · pharmaceutical sector
+      - es: PwC, servicios profesionales · sector farmacéutico
+        en: PwC, professional services · pharmaceutical sector
       - es: Empresa de software de marketing automotriz
         en: Automotive marketing software company
-      - es: Startup de video en línea
-        en: Online video startup
+      - es: Vidbuild, edición de video en línea
+        en: Vidbuild, online video editing
     achievements:
       - es: >-
-          Implementé endpoints GraphQL y funciones AWS Lambda para una plataforma de farmacovigilancia con
-          arquitectura orientada a eventos e información centralizada.
+          Implementé endpoints GraphQL y funciones AWS Lambda que centralizan la información de una
+          plataforma de farmacovigilancia orientada a eventos.
         en: >-
-          Implemented GraphQL endpoints and AWS Lambda functions for a pharmacovigilance platform with an event-driven
-          architecture and centralized data.
-      - es: Escribí consultas simples y compuestas en Elasticsearch para encontrar datos duplicados.
-        en: Wrote simple and compound Elasticsearch queries to find duplicate data.
+          Implemented GraphQL endpoints and AWS Lambda functions that centralize the data of an
+          event-driven pharmacovigilance platform.
       - es: >-
-          Implementé la subida de videos en varias resoluciones a OpenShot con peticiones HTTP multipart, sobre Node.js,
-          AWS Lambda y Firebase.
+          Escribí consultas simples y compuestas en Elasticsearch para encontrar datos duplicados.
         en: >-
-          Implemented uploading videos in several resolutions to OpenShot with multipart HTTP requests, on Node.js, AWS
-          Lambda and Firebase.
+          Wrote simple and compound Elasticsearch queries to find duplicate data.
       - es: >-
-          Añadí validaciones y pruebas unitarias a microservicios Node.js sobre MySQL y AWS (Serverless, Lambda, API
-          Gateway).
+          Desarrollé en Node.js el flujo serverless de un software de edición de videos, con servicios de
+          Firebase y AWS, incluida la subida de videos en varias resoluciones a OpenShot.
         en: >-
-          Added validation and unit tests to Node.js microservices on MySQL and AWS (Serverless, Lambda, API
-          Gateway).
+          Built the serverless workflow of a video editing product in Node.js, on Firebase and AWS
+          services, including uploading videos to OpenShot in several resolutions.
+      - es: >-
+          Añadí validaciones y pruebas unitarias a microservicios Node.js sobre MySQL y AWS Lambda.
+        en: >-
+          Added validation and unit tests to Node.js microservices on MySQL and AWS Lambda.
     tech:
       [
         Node.js,
@@ -184,15 +226,12 @@ experience:
   - role:
       es: Desarrollador Front-End
       en: Front-End Developer
-    # The employer was also the client; it is described by industry and region.
+    employer: Smartenit
     location:
       es: Estados Unidos · Remoto
       en: United States · Remote
     start: 2016-10
     end: 2017-07
-    clients:
-      - es: Empresa de tecnología para el hogar inteligente · Estados Unidos
-        en: Smart-home technology company · United States
     achievements:
       - es: >-
           Desarrollé la app híbrida de hogar inteligente de la empresa con Angular 2, Ionic 2 y TypeScript, e
@@ -245,17 +284,37 @@ experience:
     start: 2013-09
     end: 2015-02
     clients:
-      - es: Entidades del sector financiero · Colombia
-        en: Financial sector institutions · Colombia
+      - es: Banco Caja Social · Colombia
+        en: Banco Caja Social · Colombia
+      - es: Banco Agrario · Colombia
+        en: Banco Agrario · Colombia
+      - es: Bolsa de Valores de Colombia
+        en: Colombian Stock Exchange (BVC)
     achievements:
       - es: >-
-          Desarrollé aplicaciones web en Java para entidades financieras: mercado de capitales, depósitos judiciales,
-          pagos en línea y un portal web.
+          Atendí a 3 entidades financieras, entre otros clientes, en contacto directo con sus equipos de
+          desarrollo y pruebas.
         en: >-
-          Built Java web applications for financial institutions: capital markets, judicial deposits, online payments
-          and a web portal.
-      - es: Participé en la migración de un banco a una arquitectura SOA.
-        en: Took part in a bank's migration to a service-oriented architecture (SOA).
+          Served 3 financial institutions, among other clients, in direct contact with their development
+          and testing teams.
+      - es: >-
+          Corregí errores y añadí funcionalidades al producto de subastas holandesas de la Bolsa de
+          Valores de Colombia, a partir de los casos de uso del cliente.
+        en: >-
+          Fixed bugs and added features to the Dutch auction product used by the Colombian Stock Exchange
+          (BVC), from the client's use cases.
+      - es: >-
+          Hice despliegues de SOA para Banco Caja Social y participé en la migración de un banco a esa
+          arquitectura.
+        en: >-
+          Carried out SOA deployments for Banco Caja Social and took part in a bank's migration to that
+          architecture.
+      - es: >-
+          Di soporte en Banco Agrario a aplicaciones ya instaladas sobre el framework Java de la empresa,
+          y desarrollé y corregí el framework mismo.
+        en: >-
+          Supported applications already running at Banco Agrario on the company's Java framework, and
+          built features and fixes for the framework itself.
     tech: [Java, JSF, RichFaces, JavaScript, SOA]
 
   - role:
@@ -272,19 +331,16 @@ experience:
         en: Trust companies and brokerage firms · Colombia
     achievements:
       - es: >-
-          Formé parte del equipo de implantación, a cargo de los aspectos funcionales y no funcionales de las
-          aplicaciones web de la empresa.
+          Desplegué aplicaciones web y SOA en las instalaciones de entidades financieras, sobre Apache
+          ODE, Oracle WebLogic 11g y Apache Tomcat, con Ant.
         en: >-
-          Was part of the implementation team, in charge of the functional and non-functional aspects of the
-          company's web applications.
+          Deployed web and SOA applications on the premises of financial institutions, on Apache ODE,
+          Oracle WebLogic 11g and Apache Tomcat, with Ant.
       - es: >-
-          Lideré los procesos de construcción y despliegue de aplicaciones web y SOA sobre Apache ODE, Oracle WebLogic
-          11g y Apache Tomcat, con Ant.
+          Documenté los despliegues y capacité a los equipos de infraestructura de los clientes en esos
+          procesos.
         en: >-
-          Led the build and deployment processes of web and SOA applications on Apache ODE, Oracle WebLogic 11g and
-          Apache Tomcat, with Ant.
-      - es: Capacité a los equipos de infraestructura de los clientes en esos procesos.
-        en: Trained client infrastructure teams on those processes.
+          Documented the deployments and trained the clients' infrastructure teams on those processes.
     tech: [Java, Oracle WebLogic, Apache ODE, Apache Tomcat, Ant, SOA]
 
   - role:
@@ -345,11 +401,11 @@ experience:
     end: "2007"
     achievements:
       - es: >-
-          Evalué la instalación y configuración de cuatro servidores XS para colegios de Bogotá, Barranquilla y Quibdó,
-          dentro del proyecto One Laptop per Child.
+          Evalué la instalación y configuración de 4 servidores XS para colegios de Bogotá, Barranquilla y
+          Quibdó, dentro del proyecto One Laptop per Child.
         en: >-
-          Assessed the installation and setup of four XS servers for schools in Bogotá, Barranquilla and Quibdó, as
-          part of the One Laptop per Child project.
+          Assessed the installation and setup of 4 XS servers for schools in Bogotá, Barranquilla and
+          Quibdó, as part of the One Laptop per Child project.
     tech: [GNU/Linux]
 
 # Recent portfolio projects, newest first. Each one links to its public
@@ -503,11 +559,7 @@ skills:
         GitHub,
         GitLab,
         Bitbucket,
-        Jira,
-        Confluence,
         GNU/Linux,
-        macOS,
-        Visual Studio Code,
       ]
 
 education:
@@ -543,10 +595,6 @@ courses:
   - name: AngularJS Engineering
     provider: Thinkful
   - name: "Microservices: Designing Highly Scalable Systems"
-    provider: Udemy
-  - name: Build a Blockchain and a Cryptocurrency from Scratch
-    provider: Udemy
-  - name: Ethereum Blockchain Developer Bootcamp With Solidity
     provider: Udemy
 
 languages:
